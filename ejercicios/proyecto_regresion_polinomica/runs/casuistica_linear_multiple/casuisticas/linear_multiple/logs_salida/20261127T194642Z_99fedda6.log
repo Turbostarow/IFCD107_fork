@@ -1,0 +1,3 @@
+algorithm=linear_multiple
+run_id=20261127T194642Z_99fedda6
+error=El CSV debe incluir la columna objetivo 'y'.
