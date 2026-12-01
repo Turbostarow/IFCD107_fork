@@ -1,0 +1,49 @@
+{
+  "realm": "mcp",
+  "enabled": true,
+  "registrationAllowed": false,
+  "defaultSignatureAlgorithm": "RS256",
+  "clientScopes": [
+    {
+      "name": "mcp:access",
+      "protocol": "openid-connect",
+      "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "true"}
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "mcp-resource",
+      "name": "API de herramientas MCP",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "bearerOnly": true,
+      "attributes": {"resource_url": "https://mcp.ejemplo.org/mcp"}
+    },
+    {
+      "clientId": "chatgpt-regresion",
+      "name": "ChatGPT para regresión",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "defaultClientScopes": ["mcp:access"],
+      "protocolMappers": [
+        {
+          "name": "mcp-resource-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "mcp-resource",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}
