@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "algorithm": "linear_multiple",
+  "algorithm_label": "Regresión Lineal Múltiple",
+  "winner": "GridSearchCV",
+  "best_parameters": {
+    "fit_intercept": true
+  },
+  "best_cv_rmse": 681.9207023451389,
+  "search_comparison": {
+    "GridSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 681.9207023451389,
+      "candidates_evaluated": 2
+    },
+    "RandomizedSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 681.9207023451389,
+      "candidates_evaluated": 2
+    }
+  },
+  "cv_folds": 5,
+  "n_iter_requested": 20,
+  "n_iter_used": 2,
+  "n_rows": 2500,
+  "n_features": 9,
+  "feature_columns": [
+    "id",
+    "referencia",
+    "superficie",
+    "habitaciones",
+    "antiguedad",
+    "precio",
+    "longitud",
+    "latitud",
+    "distancia_centro_km"
+  ],
+  "metrics": {
+    "r2": 0.9999793604537145,
+    "rmse": 559.30705657018,
+    "mae": 449.8169531997869,
+    "bias": 15.677956843429769
+  },
+  "comparison_metrics": {
+    "GridSearchCV": {
+      "rmse": 559.30705657018,
+      "r2": 0.9999793604537145
+    },
+    "RandomizedSearchCV": {
+      "rmse": 559.30705657018,
+      "r2": 0.9999793604537145
+    }
+  },
+  "artifacts": {
+    "report_pdf": "/app/runs/precio/casuisticas/linear_multiple/resultados/informes/20261127T195155Z_be6e3df2_informe.pdf",
+    "predictions_csv": "/app/runs/precio/casuisticas/linear_multiple/resultados/csv_salida/20261127T195155Z_be6e3df2_predicciones.csv",
+    "model": "/app/runs/precio/casuisticas/linear_multiple/resultados/modelos/20261127T195155Z_be6e3df2_linear_multiple.joblib",
+    "gridsearch_results_csv": "/app/runs/precio/casuisticas/linear_multiple/resultados/busquedas/20261127T195155Z_be6e3df2_gridsearch.csv",
+    "randomizedsearch_results_csv": "/app/runs/precio/casuisticas/linear_multiple/resultados/busquedas/20261127T195155Z_be6e3df2_randomizedsearch.csv",
+    "summary_json": "/app/runs/precio/casuisticas/linear_multiple/resultados/busquedas/20261127T195155Z_be6e3df2_resumen.json"
+  },
+  "run_id": "20261127T195155Z_be6e3df2"
+}
