@@ -1,3 +1,10 @@
+CREATE TABLE aprendizaje.rutas (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    tipo TEXT,
+    geom geometry(LineString, 25830) NOT NULL
+);
+
 INSERT INTO aprendizaje.lugares (nombre, categoria, geom)
 VALUES
 -- Zona Centro
@@ -67,6 +74,49 @@ VALUES
     'Sur',
     ST_GeomFromText(
         'MULTIPOLYGON(((440000 4469000, 441000 4469000, 441000 4470000, 440000 4470000, 440000 4469000)))',
+        25830
+    )
+);
+
+INSERT INTO aprendizaje.rutas (nombre, tipo, geom)
+VALUES
+(
+    'Ruta Centro',
+    'peatonal',
+    ST_GeomFromText(
+        'LINESTRING(440100 4470100, 440400 4470300, 440650 4470500, 440900 4470900)',
+        25830
+    )
+),
+(
+    'Ruta Norte',
+    'autobus',
+    ST_GeomFromText(
+        'LINESTRING(440100 4471100, 440300 4471350, 440550 4471600, 440900 4471900)',
+        25830
+    )
+),
+(
+    'Ruta Este',
+    'bicicleta',
+    ST_GeomFromText(
+        'LINESTRING(441100 4470100, 441350 4470350, 441650 4470600, 441900 4470900)',
+        25830
+    )
+),
+(
+    'Ruta Sur',
+    'peatonal',
+    ST_GeomFromText(
+        'LINESTRING(440100 4469100, 440300 4469350, 440550 4469600, 440900 4469900)',
+        25830
+    )
+),
+(
+    'Ruta Centro-Norte',
+    'autobus',
+    ST_GeomFromText(
+        'LINESTRING(440800 4470500, 440800 4470900, 440800 4471300, 440800 4471800)',
         25830
     )
 );
