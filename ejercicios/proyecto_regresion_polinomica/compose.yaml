@@ -8,6 +8,22 @@ include:
   #  project_directory: ./dify/docker
 
 services:
+  regression-mcp:
+    build:
+      context: .
+      dockerfile: mcp_gateway/Dockerfile
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8008}:8000"
+    environment:
+      MCP_HOST: 0.0.0.0
+      REGRESSION_API_URL: http://regression-api:5000
+      REGRESSION_API_TOKEN: ${REGRESSION_API_TOKEN:-}
+      MCP_API_TIMEOUT: ${MCP_API_TIMEOUT:-300}
+    depends_on:
+      regression-api:
+        condition: service_healthy
+    restart: unless-stopped
+
   random-forest-ui:
     build:
       context: ./random_forest_ui
