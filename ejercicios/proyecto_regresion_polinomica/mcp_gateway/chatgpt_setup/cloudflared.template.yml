@@ -1,0 +1,17 @@
+# Copiar a %USERPROFILE%/.cloudflared/mcp-config.yml y editar los marcadores.
+tunnel: REEMPLAZAR_UUID
+credentials-file: C:/Users/REEMPLAZAR_USUARIO/.cloudflared/REEMPLAZAR_UUID.json
+ingress:
+  - hostname: mcp.ejemplo.org
+    path: ^/mcp$
+    service: http://127.0.0.1:8008
+    originRequest:
+      httpHostHeader: mcp.ejemplo.org
+  - hostname: mcp.ejemplo.org
+    path: ^/\.well-known/oauth-protected-resource/mcp$
+    service: http://127.0.0.1:8008
+    originRequest:
+      httpHostHeader: mcp.ejemplo.org
+  - hostname: identidad.ejemplo.org
+    service: http://127.0.0.1:8081
+  - service: http_status:404

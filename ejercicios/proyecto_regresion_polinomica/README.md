@@ -1,5 +1,9 @@
 # API Flask de regresión polinómica
 
+## Servidor MCP para consumir la API
+
+El nuevo servicio `regression-mcp` ofrece catálogo, consultas GET y ejecución JSON/CSV a clientes MCP mediante stdio o Streamable HTTP. Consulta las [instrucciones de implementación](documentacion/IMPLEMENTACION_MCP.md), con autenticación, ejemplos, pruebas y límites. El [esquema completo de la aplicación](documentacion/arquitectura_aplicacion.png) distingue servicios activos, laboratorios independientes e integraciones opcionales.
+
 ## Ejercicio de PostGIS y regresores lineales
 
 El [enunciado y solución](postgis_lab/EJERCICIO.md) añade una base PostGIS con 2.500 viviendas sintéticas y una interfaz Python para consultas espaciales, inserciones y comparación de Lineal, Ridge, Lasso y Elastic Net.
