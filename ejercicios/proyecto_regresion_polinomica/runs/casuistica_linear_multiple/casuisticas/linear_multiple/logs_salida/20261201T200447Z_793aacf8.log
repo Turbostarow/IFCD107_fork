@@ -1,0 +1,7 @@
+algorithm=linear_multiple
+run_id=20261201T200447Z_793aacf8
+cv=5
+n_iter=20
+winner=GridSearchCV
+best_parameters={"fit_intercept": true}
+metrics={"r2": 0.9103298201947038, "rmse": 7.73965983407928, "mae": 6.015258255185045, "bias": 0.20570081973804466}

@@ -1,0 +1,7 @@
+algorithm=lasso
+run_id=20261201T200502Z_d1130a6b
+cv=5
+n_iter=20
+winner=GridSearchCV
+best_parameters={"alpha": 0.1, "copy_X": true, "fit_intercept": true, "max_iter": 1000, "positive": true, "precompute": false, "random_state": 42, "selection": "random", "tol": 0.001, "warm_start": false}
+metrics={"r2": 0.910031494623507, "rmse": 7.752523760637981, "mae": 6.0179241415207025, "bias": 0.22439491406865483}

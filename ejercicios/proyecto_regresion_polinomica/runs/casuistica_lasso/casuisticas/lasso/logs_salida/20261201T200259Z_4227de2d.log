@@ -1,0 +1,7 @@
+algorithm=lasso
+run_id=20261201T200259Z_4227de2d
+cv=5
+n_iter=20
+winner=RandomizedSearchCV
+best_parameters={"alpha": 1.107074728163921e-05, "copy_X": true, "fit_intercept": true, "max_iter": 5000, "positive": false, "precompute": true, "random_state": 42, "selection": "cyclic", "tol": 0.0014477786306928671, "warm_start": false}
+metrics={"r2": 0.8134330999303035, "rmse": 17.45857569576149, "mae": 13.837342572513087, "bias": -0.04577579275713856}

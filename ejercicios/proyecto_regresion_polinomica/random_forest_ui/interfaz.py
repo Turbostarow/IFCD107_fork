@@ -20,6 +20,13 @@ def mostrar(algoritmo):
     titulo, opciones_parametros = CATALOGO[algoritmo]
     st.set_page_config(page_title=f'Laboratorio {titulo}', page_icon='📈', layout='wide')
     st.title(f'📈 Laboratorio de {titulo} · Regresión')
+    explicacion_lineal = {
+        'lasso': 'Regularización L1: puede anular coeficientes y seleccionar variables. alpha controla la penalización.',
+        'ridge': 'Regularización L2: contrae los coeficientes. alpha controla la penalización.',
+        'elastic_net': 'Combina L1 y L2: alpha controla la fuerza total y l1_ratio la proporción de L1.',
+    }
+    if algoritmo in explicacion_lineal:
+        st.caption(explicacion_lineal[algoritmo])
     st.caption('Modifica un control: el modelo se entrena y los resultados se actualizan automáticamente al soltarlo.')
     
     with st.sidebar:
