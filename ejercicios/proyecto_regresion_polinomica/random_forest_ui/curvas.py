@@ -53,6 +53,9 @@ def calcular_curva(n_muestras, evaluar, parametros, tipo, valores, parametro=Non
 
 
 SUGERIDOS = {
+    'lasso': ('alpha', [.001, .1, 10.]),
+    'ridge': ('alpha', [.001, 1., 100.]),
+    'elastic_net': ('alpha', [.001, .1, 10.]),
     'random_forest': ('max_depth', [2, 5, 10]), 'bayesian_ridge': ('alpha_1', [1e-6, 1e-4, .01]),
     'ransac': ('residual_threshold', [1., 3., 6.]), 'huber': ('epsilon', [1.1, 1.35, 1.75]),
     'theil_sen': ('max_subpopulation', [100, 250, 500]), 'decision_tree': ('max_depth', [2, 5, 10]),

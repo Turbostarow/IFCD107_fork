@@ -1,6 +1,9 @@
 """Explicaciones en español; tipos y dominios proceden del docstring instalado."""
 
 EXPLICACIONES = {
+    'l1_ratio': 'Mezcla de penalizaciones de Elastic Net: 0 usa solo L2, 1 solo L1 y los valores intermedios combinan ambas. Con 0 suele preferirse Ridge por su optimizador especializado.',
+    'selection': 'Orden de actualización de los coeficientes: cyclic recorre las variables y random las elige aleatoriamente usando random_state.',
+    'precompute': 'Permite precalcular la matriz de Gram para acelerar el ajuste. En entradas dispersas sklearn lo desactiva para conservar su estructura.',
     'alpha_1': 'Forma del prior Gamma de la precisión del ruido (alpha). Controla la regularización probabilística del ruido.',
     'alpha_2': 'Tasa del prior Gamma de la precisión del ruido (alpha).',
     'lambda_1': 'Forma del prior Gamma de la precisión de los coeficientes (lambda).',
@@ -65,7 +68,7 @@ EXPLICACIONES = {
     'n_neighbors': 'Número de vecinos para predecir. Debe ser positivo y no superar las filas de entrenamiento.',
     'p': 'Exponente de Minkowski: 1 equivale a Manhattan y 2 a Euclídea. Solo afecta a métricas que usan este parámetro.',
     'weights': 'Ponderación de los vecinos: uniform asigna el mismo peso y distance favorece los cercanos. También se admite una función cargada que transforme distancias en pesos.',
-    'positive': 'Restringe los coeficientes del estimador base a valores positivos cuando el modelo lo permite.',
+    'positive': 'Restringe los coeficientes a valores no negativos. En Ridge requiere solver auto o lbfgs.',
     'solver': 'Método numérico utilizado por el estimador base para resolver su problema de optimización.',
 }
 

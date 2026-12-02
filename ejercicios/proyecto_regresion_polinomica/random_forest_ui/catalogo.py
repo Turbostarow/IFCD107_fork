@@ -1,6 +1,9 @@
 """Candidatos discretos de regression/casuisticas.py para el laboratorio."""
 
 CATALOGO = {
+    'lasso': ('Lasso', {'alpha': [.001, .01, .1, 1., 10.]}),
+    'ridge': ('Ridge', {'alpha': [.001, .01, .1, 1., 10.]}),
+    'elastic_net': ('Elastic Net', {'alpha': [.001, .01, .1, 1., 10.], 'l1_ratio': [0., .25, .5, .75, 1.]}),
     'catboost': ('CatBoost', {}),
     'gaussian_process': ('Gaussian Process', {}),
     'lightgbm': ('LightGBM', {}),

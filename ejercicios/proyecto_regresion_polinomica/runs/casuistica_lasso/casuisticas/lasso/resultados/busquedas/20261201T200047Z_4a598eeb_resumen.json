@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "algorithm": "lasso",
+  "algorithm_label": "Regresión Lasso (L1)",
+  "winner": "RandomizedSearchCV",
+  "best_parameters": {
+    "alpha": 0.028546978577971817,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 5000,
+    "positive": false,
+    "precompute": false,
+    "random_state": 42,
+    "selection": "random",
+    "tol": 1.5369603110608839e-06,
+    "warm_start": false
+  },
+  "best_cv_rmse": 1.9964290569157328,
+  "search_comparison": {
+    "GridSearchCV": {
+      "best_parameters": {
+        "alpha": 0.01,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": 1000,
+        "positive": false,
+        "precompute": false,
+        "random_state": 42,
+        "selection": "random",
+        "tol": 0.0001,
+        "warm_start": false
+      },
+      "best_cv_rmse": 1.997643785581373,
+      "candidates_evaluated": 320
+    },
+    "RandomizedSearchCV": {
+      "best_parameters": {
+        "alpha": 0.028546978577971817,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": 5000,
+        "positive": false,
+        "precompute": false,
+        "random_state": 42,
+        "selection": "random",
+        "tol": 1.5369603110608839e-06,
+        "warm_start": false
+      },
+      "best_cv_rmse": 1.9964290569157328,
+      "candidates_evaluated": 20
+    }
+  },
+  "cv_folds": 5,
+  "n_iter_requested": 20,
+  "n_iter_used": 20,
+  "n_rows": 2500,
+  "n_features": 12,
+  "feature_columns": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12"
+  ],
+  "metrics": {
+    "r2": 0.9814297960183308,
+    "rmse": 2.059548990771999,
+    "mae": 1.6469016319719139,
+    "bias": 0.057350766668920625
+  },
+  "comparison_metrics": {
+    "GridSearchCV": {
+      "rmse": 2.060799149399881,
+      "r2": 0.9814072447249473
+    },
+    "RandomizedSearchCV": {
+      "rmse": 2.059548990771999,
+      "r2": 0.9814297960183308
+    }
+  },
+  "artifacts": {
+    "report_pdf": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/informes/20261201T200047Z_4a598eeb_informe.pdf",
+    "predictions_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/csv_salida/20261201T200047Z_4a598eeb_predicciones.csv",
+    "model": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/modelos/20261201T200047Z_4a598eeb_lasso.joblib",
+    "gridsearch_results_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200047Z_4a598eeb_gridsearch.csv",
+    "randomizedsearch_results_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200047Z_4a598eeb_randomizedsearch.csv",
+    "summary_json": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200047Z_4a598eeb_resumen.json"
+  },
+  "run_id": "20261201T200047Z_4a598eeb"
+}

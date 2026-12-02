@@ -8,7 +8,7 @@ from sklearn.svm import SVR
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.linear_model import QuantileRegressor
+from sklearn.linear_model import QuantileRegressor, Lasso, Ridge, ElasticNet
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -37,6 +37,7 @@ def metricas(real, pred):
 
 def crear_estimador(algoritmo, parametros=None, semilla=42):
     clases = {
+        'lasso': Lasso, 'ridge': Ridge, 'elastic_net': ElasticNet,
         'bayesian_ridge': BayesianRidge, 'random_forest': RandomForestRegressor,
         'ransac': RANSACRegressor, 'huber': HuberRegressor,
         'theil_sen': TheilSenRegressor, 'decision_tree': DecisionTreeRegressor,
@@ -49,7 +50,7 @@ def crear_estimador(algoritmo, parametros=None, semilla=42):
     if algoritmo not in clases:
         raise ValueError('Algoritmo desconocido.')
     parametros = dict(parametros or {})
-    if algoritmo in {'ransac', 'theil_sen', 'decision_tree', 'gradient_boosting', 'mlp', 'gaussian_process'}:
+    if algoritmo in {'ransac', 'theil_sen', 'decision_tree', 'gradient_boosting', 'mlp', 'gaussian_process', 'lasso', 'ridge', 'elastic_net'}:
         parametros.setdefault('random_state', semilla)
     if algoritmo == 'huber':
         parametros.setdefault('max_iter', 1000)

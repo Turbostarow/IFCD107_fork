@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "algorithm": "linear_multiple",
+  "algorithm_label": "Regresión Lineal Múltiple",
+  "winner": "GridSearchCV",
+  "best_parameters": {
+    "fit_intercept": true
+  },
+  "best_cv_rmse": 1.9994879484186545,
+  "search_comparison": {
+    "GridSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 1.9994879484186545,
+      "candidates_evaluated": 2
+    },
+    "RandomizedSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 1.9994879484186545,
+      "candidates_evaluated": 2
+    }
+  },
+  "cv_folds": 5,
+  "n_iter_requested": 20,
+  "n_iter_used": 2,
+  "n_rows": 2500,
+  "n_features": 12,
+  "feature_columns": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12"
+  ],
+  "metrics": {
+    "r2": 0.9813995047386912,
+    "rmse": 2.061228050259019,
+    "mae": 1.648215210978176,
+    "bias": 0.051637240372297784
+  },
+  "comparison_metrics": {
+    "GridSearchCV": {
+      "rmse": 2.061228050259019,
+      "r2": 0.9813995047386912
+    },
+    "RandomizedSearchCV": {
+      "rmse": 2.061228050259019,
+      "r2": 0.9813995047386912
+    }
+  },
+  "artifacts": {
+    "report_pdf": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/informes/20261201T200023Z_5f559840_informe.pdf",
+    "predictions_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/csv_salida/20261201T200023Z_5f559840_predicciones.csv",
+    "model": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/modelos/20261201T200023Z_5f559840_linear_multiple.joblib",
+    "gridsearch_results_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T200023Z_5f559840_gridsearch.csv",
+    "randomizedsearch_results_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T200023Z_5f559840_randomizedsearch.csv",
+    "summary_json": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T200023Z_5f559840_resumen.json"
+  },
+  "run_id": "20261201T200023Z_5f559840"
+}

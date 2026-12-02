@@ -1,0 +1,92 @@
+{
+  "status": "completed",
+  "algorithm": "lasso",
+  "algorithm_label": "Regresión Lasso (L1)",
+  "winner": "GridSearchCV",
+  "best_parameters": {
+    "alpha": 0.1,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 1000,
+    "positive": true,
+    "precompute": false,
+    "random_state": 42,
+    "selection": "random",
+    "tol": 0.001,
+    "warm_start": false
+  },
+  "best_cv_rmse": 7.493377877918594,
+  "search_comparison": {
+    "GridSearchCV": {
+      "best_parameters": {
+        "alpha": 0.1,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": 1000,
+        "positive": true,
+        "precompute": false,
+        "random_state": 42,
+        "selection": "random",
+        "tol": 0.001,
+        "warm_start": false
+      },
+      "best_cv_rmse": 7.493377877918594,
+      "candidates_evaluated": 320
+    },
+    "RandomizedSearchCV": {
+      "best_parameters": {
+        "alpha": 0.002734702913886809,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": 3000,
+        "positive": true,
+        "precompute": true,
+        "random_state": 42,
+        "selection": "cyclic",
+        "tol": 0.0005408216580718498,
+        "warm_start": false
+      },
+      "best_cv_rmse": 7.49570810400369,
+      "candidates_evaluated": 20
+    }
+  },
+  "cv_folds": 5,
+  "n_iter_requested": 20,
+  "n_iter_used": 20,
+  "n_rows": 1000,
+  "n_features": 7,
+  "feature_columns": [
+    "distrito",
+    "tipo_tramite",
+    "superficie_solicitada_m2",
+    "requerimientos_documentacion",
+    "x",
+    "mes_seno",
+    "mes_coseno"
+  ],
+  "metrics": {
+    "r2": 0.910031494623507,
+    "rmse": 7.752523760637981,
+    "mae": 6.0179241415207025,
+    "bias": 0.22439491406865483
+  },
+  "comparison_metrics": {
+    "GridSearchCV": {
+      "rmse": 7.752523760637981,
+      "r2": 0.910031494623507
+    },
+    "RandomizedSearchCV": {
+      "rmse": 7.739690325521168,
+      "r2": 0.9103291136575895
+    }
+  },
+  "artifacts": {
+    "report_pdf": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/informes/20261201T200502Z_d1130a6b_informe.pdf",
+    "predictions_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/csv_salida/20261201T200502Z_d1130a6b_predicciones.csv",
+    "model": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/modelos/20261201T200502Z_d1130a6b_lasso.joblib",
+    "gridsearch_results_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200502Z_d1130a6b_gridsearch.csv",
+    "randomizedsearch_results_csv": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200502Z_d1130a6b_randomizedsearch.csv",
+    "summary_json": "/app/runs/casuistica_lasso/casuisticas/lasso/resultados/busquedas/20261201T200502Z_d1130a6b_resumen.json"
+  },
+  "run_id": "20261201T200502Z_d1130a6b"
+}

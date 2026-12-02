@@ -140,8 +140,35 @@ def _search_spaces(algorithm: str) -> tuple[list[dict], list[dict]]:
         return ([{"model__alpha": [0.01, 0.1, 1.0, 10.0, 100.0]}],
                 [{"model__alpha": loguniform(1e-4, 1e3)}])
     if algorithm == "lasso":
-        return ([{"model__alpha": [0.001, 0.01, 0.1, 1.0, 10.0]}],
-                [{"model__alpha": loguniform(1e-4, 1e2)}])
+        return (
+        # Rejilla para GridSearchCV.
+        [{
+            "model__alpha": [0.001, 0.01, 0.1, 1.0, 10.0],
+            "model__fit_intercept": [True, False],
+            "model__precompute": [False, True],
+            "model__copy_X": [True],
+            "model__max_iter": [1000, 5000],
+            "model__tol": [1e-4, 1e-3],
+            "model__warm_start": [False],
+            "model__positive": [False, True],
+            "model__random_state": [42],
+            "model__selection": ["cyclic", "random"],
+        }],
+
+        # Distribuciones para RandomizedSearchCV.
+        [{
+            "model__alpha": loguniform(1e-5, 1e3),
+            "model__fit_intercept": [True, False],
+            "model__precompute": [False, True],
+            "model__copy_X": [True],
+            "model__max_iter": [1000, 3000, 5000, 10000],
+            "model__tol": loguniform(1e-6, 1e-2),
+            "model__warm_start": [False],
+            "model__positive": [False, True],
+            "model__random_state": [42],
+            "model__selection": ["cyclic", "random"],
+        }]
+        )
     if algorithm == "elastic_net":
         return ([{"model__alpha": [0.001, 0.01, 0.1, 1.0],
                   "model__l1_ratio": [0.1, 0.5, 0.9]}],

@@ -50,6 +50,8 @@ def controles(algoritmo, variables, n_train, prefijo='model', estimador=None, an
     p = {}
     # Los parámetros que condicionan otros se muestran primero.
     prioridad = ['bootstrap', 'kernel', 'algorithm', 'metric', 'loss', 'n_iter_no_change', 'estimator']
+    if algoritmo == 'ridge':
+        prioridad = ['positive', 'solver'] + prioridad
     nombres = [k for k in prioridad if k in defaults] + [k for k in defaults if k not in prioridad]
     for nombre in nombres:
         default = defaults[nombre]
@@ -123,7 +125,18 @@ def controles(algoritmo, variables, n_train, prefijo='model', estimador=None, an
         elif nombre == 'activation':
             p[nombre] = elegir(['identity', 'logistic', 'tanh', 'relu'])
         elif nombre == 'solver':
-            p[nombre] = elegir(['lbfgs', 'sgd', 'adam'] if algoritmo == 'mlp' else ['highs', 'highs-ds', 'highs-ipm'])
+            if algoritmo == 'ridge':
+                opciones = ['auto', 'lbfgs'] if p.get('positive') else ['auto', 'svd', 'cholesky', 'lsqr', 'sparse_cg', 'sag', 'saga']
+                p[nombre] = elegir(opciones)
+            else:
+                p[nombre] = elegir(['lbfgs', 'sgd', 'adam'] if algoritmo == 'mlp' else ['highs', 'highs-ds', 'highs-ipm'])
+        elif nombre == 'selection':
+            p[nombre] = elegir(['cyclic', 'random'])
+        elif nombre == 'l1_ratio':
+            p[nombre] = st.slider(label, 0., 1., float(default), .01, key=key, help=help_text)
+        elif nombre == 'max_iter' and algoritmo == 'ridge':
+            automatico = st.checkbox(label+' · None', True, key=key+':none', help=help_text)
+            p[nombre] = None if automatico else numero(1000, 1, True)
         elif nombre == 'solver_options':
             texto = st.text_area(label+' · JSON o null', 'null', key=key, help=help_text)
             try:

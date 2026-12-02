@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "algorithm": "linear_multiple",
+  "algorithm_label": "Regresión Lineal Múltiple",
+  "winner": "GridSearchCV",
+  "best_parameters": {
+    "fit_intercept": true
+  },
+  "best_cv_rmse": 7.503268698596782,
+  "search_comparison": {
+    "GridSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 7.503268698596782,
+      "candidates_evaluated": 2
+    },
+    "RandomizedSearchCV": {
+      "best_parameters": {
+        "fit_intercept": true
+      },
+      "best_cv_rmse": 7.503268698596782,
+      "candidates_evaluated": 2
+    }
+  },
+  "cv_folds": 5,
+  "n_iter_requested": 20,
+  "n_iter_used": 2,
+  "n_rows": 1000,
+  "n_features": 7,
+  "feature_columns": [
+    "distrito",
+    "tipo_tramite",
+    "superficie_solicitada_m2",
+    "requerimientos_documentacion",
+    "x",
+    "mes_seno",
+    "mes_coseno"
+  ],
+  "metrics": {
+    "r2": 0.9103298201947038,
+    "rmse": 7.73965983407928,
+    "mae": 6.015258255185045,
+    "bias": 0.20570081973804466
+  },
+  "comparison_metrics": {
+    "GridSearchCV": {
+      "rmse": 7.73965983407928,
+      "r2": 0.9103298201947038
+    },
+    "RandomizedSearchCV": {
+      "rmse": 7.73965983407928,
+      "r2": 0.9103298201947038
+    }
+  },
+  "artifacts": {
+    "report_pdf": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/informes/20261201T195835Z_489bbd69_informe.pdf",
+    "predictions_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/csv_salida/20261201T195835Z_489bbd69_predicciones.csv",
+    "model": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/modelos/20261201T195835Z_489bbd69_linear_multiple.joblib",
+    "gridsearch_results_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T195835Z_489bbd69_gridsearch.csv",
+    "randomizedsearch_results_csv": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T195835Z_489bbd69_randomizedsearch.csv",
+    "summary_json": "/app/runs/casuistica_linear_multiple/casuisticas/linear_multiple/resultados/busquedas/20261201T195835Z_489bbd69_resumen.json"
+  },
+  "run_id": "20261201T195835Z_489bbd69"
+}
